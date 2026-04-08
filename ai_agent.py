@@ -1,8 +1,8 @@
 import os
 from google import genai
 
-# Attempt to load API Key from environment (now hardcoded for dev)
-API_KEY = os.environ.get("GEMINI_API_KEY") or "AIzaSyCISz6OlLw-C2q1ZuHARvFZZ98l9bo1gOQ"
+# Attempt to load API Key from environment
+API_KEY = os.environ.get("GEMINI_API_KEY")
 
 def generate_roadmap(target_role, current_skills):
     # Mock Response generator to smoothly handle cases without an API Key
