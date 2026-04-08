@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | AI Mentor Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .auth-container {
+      max-width: 450px;
+      margin: 4rem auto;
+    }
+    .auth-toggle {
+      display: flex;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      margin-bottom: 2rem;
+    }
+    .auth-toggle button {
+      flex: 1;
+      padding: 0.75rem;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .auth-toggle button.active {
+      background: var(--accent-gradient);
+      color: white;
+    }
+    .auth-form {
+      display: none;
+    }
+    .auth-form.active {
+      display: block;
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" style="justify-content: center;">
+    <a href="login.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath
+    </a>
+  </nav>
+
+  <div class="container auth-container animate-fade-in">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <h1 class="text-gradient">Welcome to the Future of Learning</h1>
+      <p class="subtitle" style="font-size: 0.9rem;">Your personal AI Career Mentor is waiting.</p>
+    </div>
+
+    <div class="card">
+      <div class="auth-toggle">
+        <button id="toggle-login" class="active" onclick="switchTab('login')">Sign In</button>
+        <button id="toggle-signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="form-login" class="auth-form active" onsubmit="handleAuth(event, 'login')">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="alex@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Access Dashboard</button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="form-signup" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" placeholder="Alex Johnson" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" class="form-input" placeholder="alex@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" placeholder="Create a password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    function switchTab(tab) {
+      // Update buttons
+      document.getElementById('toggle-login').classList.remove('active');
+      document.getElementById('toggle-signup').classList.remove('active');
+      document.getElementById(`toggle-${tab}`).classList.add('active');
+
+      // Update forms
+      document.getElementById('form-login').classList.remove('active');
+      document.getElementById('form-signup').classList.remove('active');
+      document.getElementById(`form-${tab}`).classList.add('active');
+    }
+
+    function handleAuth(event, type) {
+      event.preventDefault();
+      const btn = event.target.querySelector('button[type="submit"]');
+      const originalText = btn.innerText;
+      btn.innerText = "Authenticating...";
+      
+      // Simulate network request
+      setTimeout(() => {
+        // Route to the new student details onboarding page
+        window.location.href = 'onboarding.html';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

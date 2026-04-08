@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | AI Mentor</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="learning-path.html">Learning Path</a>
+      <a href="assessment.html">Assessments</a>
+      <a href="profile.html" class="active">Profile</a>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in" style="max-width: 800px;">
+    <h1 class="text-gradient" style="margin-bottom: 2rem;">Profile & Goals</h1>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2 style="margin-bottom: 1.5rem;">Personal Information</h2>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" value="Alex Johnson">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input type="email" class="form-input" value="alex.j@example.com">
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2 style="margin-bottom: 1.5rem;">Career Objectives</h2>
+      
+      <div class="form-group">
+        <label class="form-label">Target Role</label>
+        <select class="form-input" style="appearance: none; background-color: var(--bg-primary);">
+          <option>Software Engineer</option>
+          <option selected>Data Analyst</option>
+          <option>Product Manager</option>
+          <option>UX Designer</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Self-Declared Current Skills (Comma separated)</label>
+        <input type="text" class="form-input" value="Python, Excel, Communication">
+      </div>
+
+      <button class="btn btn-primary" style="width: 100%;">Save & Update Learning Path</button>
+    </div>
+
+    <div class="card" style="border-color: rgba(255,50,50,0.2);">
+      <h3 style="color: var(--danger); margin-bottom: 1rem;">Danger Zone</h3>
+      <button class="btn btn-secondary" style="border-color: var(--danger); color: var(--danger);">Reset Account Progress</button>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

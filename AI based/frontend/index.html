@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | AI Mentor platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Dashboard</a>
+      <a href="learning-path.html">Learning Path</a>
+      <a href="assessment.html">Assessments</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <header style="margin-bottom: 2rem;">
+      <h1 class="text-gradient" style="font-size: 2.5rem;">Welcome back, Alex!</h1>
+      <p class="subtitle">Your AI Mentor has updated your training plan based on your recent activity.</p>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Sidebar / Quick Stats -->
+      <aside class="sidebar">
+        <div class="card" style="text-align: center; padding: 1.5rem;">
+          <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--bg-tertiary); margin: 0 auto 1rem; border: 2px solid var(--accent-primary); display: flex; align-items: center; justify-content: center; font-size: 2rem;">👤</div>
+          <h3>Alex Johnson</h3>
+          <p class="subtitle" style="font-size: 0.9rem;">Target: Data Analyst</p>
+          <div style="margin-top: 1rem; display: flex; gap: 0.5rem; justify-content: center;">
+            <span class="badge badge-intermediate">Level: Intermediate</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 1rem;">Consistency Streak</h3>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <div style="font-size: 2.5rem;">🔥</div>
+            <div>
+              <h2 class="text-gradient">5 Days</h2>
+              <p class="subtitle" style="font-size: 0.8rem;">Keep it up!</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="assessment.html" class="card sidebar-item" style="text-decoration: none;">
+          <span style="font-size: 1.5rem;">🎯</span> Take Skill Assessment
+        </a>
+      </aside>
+
+      <!-- Main Dashboard Area -->
+      <div class="main-content">
+        <!-- Progress Overview -->
+        <div class="card" style="margin-bottom: 2rem;">
+          <h2 style="margin-bottom: 1.5rem;">Career Goal: Data Analyst</h2>
+          
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;">
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="color: var(--text-secondary);">Python Programming</span>
+                <span class="text-gradient">60%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 60%;"></div>
+              </div>
+            </div>
+            
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="color: var(--text-secondary);">SQL Basics</span>
+                <span class="text-gradient">90%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 90%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                <span style="color: var(--text-secondary);">Data Viz (Tableau)</span>
+                <span class="text-gradient">20%</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" style="width: 20%;"></div>
+              </div>
+            </div>
+          </div>
+          
+          <a href="learning-path.html" class="btn btn-secondary">View Detailed Skills Gap Analysis</a>
+        </div>
+
+        <!-- Current Module Recommendation -->
+        <h3 style="margin-bottom: 1rem;">Up Next For You</h3>
+        <div class="card" style="background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(179,136,255,0.1) 100%);">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div>
+              <span class="badge badge-beginner" style="margin-bottom: 0.5rem; display: inline-block;">Module 3: Data Viz</span>
+              <h2>Introduction to Tableau Dashboards</h2>
+              <p class="subtitle" style="margin-bottom: 1.5rem;">Based on your recent assessment, we found a gap in visualizing data. Starting with basics.</p>
+              
+              <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="alert('Starting interactive course...')">Start Module ⏱️ 45m</button>
+                <a class="btn btn-secondary" href="https://youtube.com" target="_blank">Watch Video Primer</a>
+              </div>
+            </div>
+            
+            <div style="display: none; width: 120px; height: 120px; border-radius: var(--radius-md); background: var(--bg-primary); padding: 1rem;" id="ai-icon">
+                <!-- AI Icon placeholder -- can be displayed in wide screens -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding | AI Mentor Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 2rem;
+    }
+    .field-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      position: relative;
+    }
+    .field-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--text-muted);
+    }
+    .field-card.selected {
+      border-color: var(--accent-primary);
+      background: rgba(179, 136, 255, 0.05);
+      box-shadow: 0 0 15px rgba(179, 136, 255, 0.2);
+    }
+    .field-card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .course-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    .chip {
+      background: var(--bg-tertiary);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 12px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" style="justify-content: center;">
+    <a href="login.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath Onboarding
+    </a>
+  </nav>
+
+  <div class="container animate-fade-in" style="max-width: 900px; padding-top: 4rem;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h1 class="text-gradient" style="font-size: 2.5rem;">Welcome to your Journey!</h1>
+      <p class="subtitle">Before we generate your customized platform, tell the AI about your goals.</p>
+    </div>
+
+    <!-- Student Details -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <h2 style="margin-bottom: 1.5rem;">Student Details</h2>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-input" value="Alex Johnson">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label class="form-label">Experience Level</label>
+          <select class="form-input" style="appearance: none; background-color: var(--bg-primary);">
+            <option>Absolute Beginner</option>
+            <option selected>Some Knowledge / Intermediate</option>
+            <option>Advanced Professional</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Select Field -->
+    <h2 style="margin-bottom: 0.5rem; margin-top: 3rem;">Select Your Target Field</h2>
+    <p class="subtitle" style="margin-bottom: 1rem;">The AI will tailor your courses and assessments to this specific career track.</p>
+    
+    <div class="field-grid">
+      
+      <div class="field-card selected" onclick="selectField(this, 'Data Scientist')">
+        <div class="icon">📊</div>
+        <h3>Data Science</h3>
+        <p class="subtitle" style="font-size: 0.85rem; margin-top: 0.5rem;">Analyze massive data sets and build predictive models.</p>
+        <div class="course-chips">
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Machine Learning</span>
+        </div>
+      </div>
+
+      <div class="field-card" onclick="selectField(this, 'Web Developer')">
+        <div class="icon">💻</div>
+        <h3>Web Development</h3>
+        <p class="subtitle" style="font-size: 0.85rem; margin-top: 0.5rem;">Build modern, interactive websites and applications.</p>
+        <div class="course-chips">
+          <span class="chip">React.js</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">CSS Architecture</span>
+        </div>
+      </div>
+
+      <div class="field-card" onclick="selectField(this, 'Cloud Engineer')">
+        <div class="icon">☁️</div>
+        <h3>Cloud Engineering</h3>
+        <p class="subtitle" style="font-size: 0.85rem; margin-top: 0.5rem;">Manage distributed infrastructure and architecture.</p>
+        <div class="course-chips">
+          <span class="chip">AWS / GCP</span>
+          <span class="chip">Docker</span>
+          <span class="chip">Kubernetes</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align: right;">
+      <button class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;" onclick="completeOnboarding()">Start My Dashboard 🚀</button>
+    </div>
+
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    let currentField = 'Data Scientist';
+
+    function selectField(cardElement, fieldName) {
+      document.querySelectorAll('.field-card').forEach(c => c.classList.remove('selected'));
+      cardElement.classList.add('selected');
+      currentField = fieldName;
+    }
+
+    async function completeOnboarding() {
+      // Typically we'd send this to the backend
+      try {
+        await fetch('/api/profile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+                targetRole: currentField,
+                currentSkills: [] // To be tested via assessments later
+            })
+        });
+        window.location.href = 'index.html';
+      } catch (e) {
+        window.location.href = 'index.html'; // Failsafe
+      }
+    }
+  </script>
+</body>
+</html>

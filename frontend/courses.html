@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Available Courses | AI Mentor Platform</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+      margin-bottom: 3rem;
+    }
+    .course-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    .course-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .course-img {
+      height: 150px;
+      background: linear-gradient(135deg, var(--bg-tertiary) 0%, rgba(179,136,255,0.1) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .course-body {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .filter-chip {
+      padding: 0.5rem 1.5rem;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+    .filter-chip:hover, .filter-chip.active {
+      background: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="learning-path.html">Learning Path</a>
+      <a href="courses.html" class="active">Courses</a>
+      <a href="assessment.html">Assessments</a>
+      <a href="progress.html">Progress</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html" style="color: var(--danger); margin-left: 1rem;">Sign Out</a>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in" style="max-width: 1200px;">
+    
+    <div style="margin-bottom: 2rem;">
+      <h1 class="text-gradient">Available Course Library</h1>
+      <p class="subtitle">Explore all available courses beyond your personalized AI track.</p>
+    </div>
+
+    <!-- Filter Mechanism -->
+    <div class="filter-bar">
+      <div class="filter-chip active">All Courses</div>
+      <div class="filter-chip">Data Science</div>
+      <div class="filter-chip">Web Development</div>
+      <div class="filter-chip">Cloud Engineering</div>
+      <div class="filter-chip">UI/UX Design</div>
+    </div>
+
+    <!-- Courses Grid -->
+    <div class="courses-grid">
+      
+      <!-- Course 1 -->
+      <div class="course-card">
+        <div class="course-img">🐍</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By Coursera</span>
+            <span>Beginner • 4 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Python Data Structures</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">Master lists, dictionaries, strings, and tuples to effectively sort and query massive data structures efficiently.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-beginner">Data Science</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">Python</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="https://coursera.org" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+      <!-- Course 2 -->
+      <div class="course-card">
+        <div class="course-img">📊</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By Mode Analytics</span>
+            <span>Intermediate • 2 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Advanced SQL Queries</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">Learn Window Functions, Common Table Expressions (CTEs), and Subqueries to crush data analytics interviews.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-intermediate">Analytics</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">SQL</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="https://mode.com/sql-tutorial" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+      <!-- Course 3 -->
+      <div class="course-card">
+        <div class="course-img">⚛️</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By FreeCodeCamp</span>
+            <span>Advanced • 6 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">React & Next.js Architecture</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">Build high-performance, server-side rendered applications utilizing App Router and Server Components.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-advanced">Web Dev</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">Javascript</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="https://freecodecamp.org" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+      <!-- Course 4 -->
+      <div class="course-card">
+        <div class="course-img">☁️</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By A Cloud Guru</span>
+            <span>Beginner • 3 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">AWS Certified Cloud Practitioner</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">An introduction to cloud computing definitions, security, architecture, and pricing methodologies.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-beginner">Cloud</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">AWS</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="https://acloudguru.com" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+      <!-- Course 5 -->
+      <div class="course-card">
+        <div class="course-img">🎨</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By Google Design</span>
+            <span>Intermediate • 4 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Figma Prototyping</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">Learn how to build scalable design systems, auto-layouts, and micro-animations for realistic prototypes.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-intermediate">Design</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">Figma</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="https://figma.com/learn" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+      <!-- Course 6 -->
+      <div class="course-card">
+        <div class="course-img">🛡️</div>
+        <div class="course-body">
+          <div class="course-meta">
+            <span>By OffSec</span>
+            <span>Advanced • 8 Weeks</span>
+          </div>
+          <h3 style="margin-bottom: 0.5rem;">Offensive Security Essentials</h3>
+          <p class="subtitle" style="font-size: 0.9rem; flex: 1; margin-bottom: 1.5rem;">Deep dive into penetration testing, network vulnerabilities, and standard ethical hacking processes.</p>
+          <div style="display: flex; gap: 0.5rem;">
+             <span class="badge badge-advanced">Cybersec</span>
+             <span class="badge" style="background: rgba(255,255,255,0.1)">Linux</span>
+          </div>
+          <a class="btn btn-primary" style="margin-top: 1.5rem; text-align: center;" href="#" target="_blank">Enroll Manually</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Simple filter mechanism
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', function() {
+        document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Mock filtering (in a real app, this would filter DOM elements)
+        const filterVal = this.innerText;
+        document.querySelectorAll('.course-card').forEach(card => {
+          card.style.display = 'none';
+          
+          if(filterVal === 'All Courses') {
+            card.style.display = 'flex';
+          } else if(card.innerText.includes(filterVal) || (filterVal === 'Data Science' && card.innerText.includes('Analytics'))) {
+            card.style.display = 'flex';
+          } else if (filterVal === 'Cloud Engineering' && card.innerText.includes('Cloud')) {
+             card.style.display = 'flex';
+          } else if (filterVal === 'UI/UX Design' && card.innerText.includes('Design')) {
+             card.style.display = 'flex';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

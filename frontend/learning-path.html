@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Path | AI Mentor</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .roadmap-container {
+      position: relative;
+      padding-left: 2rem;
+      margin-top: 2rem;
+    }
+    .roadmap-container::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .roadmap-step {
+      position: relative;
+      margin-bottom: 3rem;
+    }
+    .roadmap-dot {
+      position: absolute;
+      left: -2.4rem;
+      top: 0.5rem;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      border: 2px solid var(--text-muted);
+      z-index: 2;
+    }
+    .roadmap-dot.completed {
+      background: var(--success);
+      border-color: var(--success);
+      box-shadow: 0 0 10px rgba(0, 230, 118, 0.4);
+    }
+    .roadmap-dot.active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 15px rgba(179, 136, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--accent-gradient); display: flex; align-items: center; justify-content: center; font-weight: bold;">AI</div>
+      MindPath
+    </a>
+    <div class="nav-links">
+      <a href="index.html">Dashboard</a>
+      <a href="learning-path.html" class="active">Learning Path</a>
+      <a href="courses.html">Courses</a>
+      <a href="assessment.html">Assessments</a>
+      <a href="progress.html">Progress</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </nav>
+
+  <div class="container animate-fade-in">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2rem;">
+      <div>
+        <h1 class="text-gradient">Personalized Roadmap</h1>
+        <p class="subtitle">AI generated path tailored for a Data Analyst role.</p>
+      </div>
+      <div>
+         <button class="btn btn-secondary">Regenerate with AI 🔄</button>
+      </div>
+    </div>
+
+    <!-- AI Gap Analysis Summary -->
+    <div class="card" style="margin-bottom: 3rem; background: rgba(255, 170, 0, 0.05); border-color: rgba(255, 170, 0, 0.2);">
+      <h3 style="color: var(--warning); margin-bottom: 1rem;">🔍 AI Skill Gap Analysis</h3>
+      <p id="ai-analysis-text" style="color: var(--text-secondary); margin-bottom: 1rem;">
+        Based on your quizzes, your <strong>Python</strong> skills are solid (Level: Intermediate), but you are missing key concepts in <strong>Data Visualization</strong> and <strong>Advanced SQL Queries</strong>. We will skip Python basics and focus your roadmap on bridging these specific gaps.
+      </p>
+      <div id="ai-skills-badges" style="display: flex; gap: 1rem;">
+        <span class="badge badge-advanced">Python: Adequate</span>
+        <span class="badge badge-beginner">SQL: Needs Work</span>
+        <span class="badge badge-beginner">Tableau: Missing</span>
+      </div>
+    </div>
+
+    <!-- Roadmap Timeline -->
+    <div class="roadmap-container" id="dynamic-roadmap">
+      
+      <!-- Step 1 (Completed) -->
+      <div class="roadmap-step">
+        <div class="roadmap-dot completed"></div>
+        <div class="card" style="opacity: 0.7;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <h3>Module 1: Python Data Structures</h3>
+            <span class="badge badge-advanced">Completed</span>
+          </div>
+          <p class="subtitle" style="font-size: 0.9rem;">Lists, Dictionaries, Sets, and Tuples for Data Analysis.</p>
+        </div>
+      </div>
+
+      <!-- Step 2 (Completed) -->
+      <div class="roadmap-step">
+        <div class="roadmap-dot completed"></div>
+        <div class="card" style="opacity: 0.7;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <h3>Module 2: SQL Basics</h3>
+            <span class="badge badge-advanced">Completed</span>
+          </div>
+          <p class="subtitle" style="font-size: 0.9rem;">SELECT, WHERE, GROUP BY clauses.</p>
+        </div>
+      </div>
+
+      <!-- Step 3 (Active) -->
+      <div class="roadmap-step">
+        <div class="roadmap-dot active"></div>
+        <div class="card" style="border-color: var(--accent-primary); background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(179,136,255,0.05) 100%); transform: scale(1.02);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <h3>Module 3: Advanced SQL (Window Functions)</h3>
+            <span class="badge" style="background: var(--accent-primary); color: white;">In Progress</span>
+          </div>
+          <p class="subtitle" style="font-size: 0.9rem; margin-bottom: 1.5rem;">Identified as a weak point in your assessment. Let's fix it.</p>
+          
+          <div style="background: var(--bg-primary); padding: 1rem; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+            <h4 style="margin-bottom: 1rem; color: var(--text-secondary);">Recommended Resources:</h4>
+            <ul style="list-style-type: none; display: flex; flex-direction: column; gap: 0.8rem;">
+              <li style="display: flex; justify-content: space-between; align-items: center;">
+                <span>📄 Interactive SQL Tutorial</span>
+                <a href="#" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Start</a>
+              </li>
+              <li style="display: flex; justify-content: space-between; align-items: center;">
+                <span>🎥 Window Functions Explained (15m)</span>
+                <a href="#" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.8rem;">Watch</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4 (Pending) -->
+      <div class="roadmap-step">
+        <div class="roadmap-dot"></div>
+        <div class="card" style="opacity: 0.5;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+            <h3>Module 4: Intro to Tableau</h3>
+            <span class="badge badge-beginner">Upcoming</span>
+          </div>
+          <p class="subtitle" style="font-size: 0.9rem;">Building interactive dashboards.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  
+  <script src="js/main.js"></script>
+</body>
+</html>
